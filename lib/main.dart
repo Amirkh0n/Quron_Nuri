@@ -20,9 +20,6 @@ class QuranNuriApp extends StatelessWidget {
           secondary: Color(0xFF1A6B5A),
           surface: Color(0xFF0D3B30),
         ),
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(decoration: TextDecoration.none),
-        ),
         fontFamily: 'serif',
       ),
       home: const MainNavigation(),

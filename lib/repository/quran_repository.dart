@@ -1,49 +1,22 @@
-import 'package:quron_nuri/database/db_helper.dart';
+import '../database/db_helper.dart';
+import '../models/ayah.dart';
+import '../models/surah.dart';
 
 class QuranRepository {
-
-  Future<List<Map<String, dynamic>>> getSurahs() async {
+  Future<List<Surah>> getSurahs() async {
     final db = await DatabaseHelper.database;
-
-    final result = await db.query(
-      'surahs',
-      orderBy: 'id ASC',
-    );
-
-    return result;
+    final rows = await db.query('surahs', orderBy: 'id ASC');
+    return rows.map(Surah.fromMap).toList();
   }
 
-  Future<List<Map<String, dynamic>>> getAyahsBySurah(int surahId) async {
+  Future<List<Ayah>> getAyahsBySurah(int surahId) async {
     final db = await DatabaseHelper.database;
-
-    return await db.query(
+    final rows = await db.query(
       'ayahs',
       where: 'surah_id = ?',
       whereArgs: [surahId],
       orderBy: 'number_in_surah ASC',
     );
+    return rows.map(Ayah.fromMap).toList();
   }
-
 }
-
-// import "package:quron_nuri/database/db_helper.dart";
-//
-// Future<List<Map<String, dynamic>>> getSurahs() async {
-//   final db = await DatabaseHelper.database;
-//
-//   return await db.query(
-//     "surahs",
-//     orderBy: "id ASC",
-//   );
-// }
-//
-// Future<List<Map<String, dynamic>>> getAyahsBySurah(int surahId) async {
-//   final db = await DatabaseHelper.database;
-//
-//   return await db.query(
-//     "ayahs",
-//     where: "surah_id = ?",
-//     whereArgs: [surahId],
-//     orderBy: "number_in_surah ASC",
-//   );
-// }

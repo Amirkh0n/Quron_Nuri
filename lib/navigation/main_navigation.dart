@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/surah/surah_list_screen.dart';
-import '../screens/surah/surah_reader_screen.dart';
 import '../screens/settings/settings_screen.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -17,14 +16,13 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const SurahListScreen(),
-    //const SurahReaderScreen(1, "Al-Fatiha"),
     const SettingsScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_currentIndex],
+      body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -44,7 +42,6 @@ class _MainNavigationState extends State<MainNavigation> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.home, color: Color(0xFFD4AF37)), label: 'Bosh'),
             NavigationDestination(icon: Icon(Icons.menu_book_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.menu_book, color: Color(0xFFD4AF37)), label: 'Suralar'),
-            // NavigationDestination(icon: Icon(Icons.chrome_reader_mode_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.chrome_reader_mode, color: Color(0xFFD4AF37)), label: "O'qish"),
             NavigationDestination(icon: Icon(Icons.settings_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.settings, color: Color(0xFFD4AF37)), label: 'Sozlamalar'),
           ],
         ),

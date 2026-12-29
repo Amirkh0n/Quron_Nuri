@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../widgets/islamic_background.dart';
 import '../../repository/quran_repository.dart';
+import '../../models/surah.dart';
+import '../../logic/surah_search.dart';
 import './surah_reader_screen.dart';
 
 class SurahListScreen extends StatefulWidget {
@@ -13,7 +15,8 @@ class SurahListScreen extends StatefulWidget {
 class _SurahListScreenState extends State<SurahListScreen> {
 
   final QuranRepository repository = QuranRepository();
-  late Future<List<Map<String, dynamic>>> surahs;
+  late Future<List<Surah>> surahs;
+  String _query = '';
 
   @override
   void initState() {
@@ -30,7 +33,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
             _buildAppBar(),
             _buildSearchBar(),
             Expanded(
-              child: FutureBuilder<List<Map<String, dynamic>>>(
+              child: FutureBuilder<List<Surah>>(
                 future: surahs,
                 builder: (context, snapshot) {
 
@@ -39,13 +42,22 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   }
 
                   if (!snapshot.hasData) {
+                    debugPrint('Suralar yuklanmadi: ${snapshot.error}');
                     return const Center(child: Text("Ma'lumot topilmadi"));
                   }
 
-                  final data = snapshot.data!;
+                  final data = snapshot.data!
+                      .where((surah) => matchesSurah(surah, _query))
+                      .toList();
+
+                  if (data.isEmpty) {
+                    return const Center(child: Text('Bunday sura topilmadi'));
+                  }
 
                   return ListView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 80),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     itemCount: data.length,
                     itemBuilder: (_, i) => _buildSurahCard(data[i]),
                   );
@@ -63,15 +75,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.3)),
-            ),
-            child: const Icon(Icons.arrow_back_ios_new, color: Color(0xFFD4AF37), size: 16),
-          ),
+          const SizedBox(width: 36),
           const Expanded(
             child: Center(
               child: Text(
@@ -96,6 +100,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.2)),
         ),
         child: TextField(
+          onChanged: (value) => setState(() => _query = value),
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Sura nomini qidiring...',
@@ -109,7 +114,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     );
   }
 
-  Widget _buildSurahCard(Map<String, dynamic> surah) {
+  Widget _buildSurahCard(Surah surah) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
@@ -134,8 +139,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => SurahReaderScreen(
-                    surahId: surah['id'],
-                    surahName: surah['name_latin'],
+                    surahId: surah.id,
+                    surahName: surah.nameLatin,
                   ),
                 ),
               );
@@ -163,7 +168,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ),
                   child: Center(
                     child: Text(
-                      '${surah['id']}',
+                      '${surah.id}',
                       style: const TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -181,7 +186,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     children: [
 
                       Text(
-                        surah['name_latin'],
+                        surah.nameLatin,
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -192,7 +197,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       const SizedBox(height: 2),
 
                       Text(
-                        '${surah['number_ayahs']} oyat',
+                        '${surah.ayahCount} oyat',
                         style: TextStyle(
                           color: Colors.white.withOpacity(0.5),
                           fontSize: 12,
@@ -210,7 +215,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.2)),
                   ),
                   child: Text(
-                    surah['id'] % 2 == 0 ? 'مكية' : 'مدنية',
+                    surah.isMedinan ? 'مدنية' : 'مكية',
                     style: const TextStyle(color: Color(0xFFD4AF37), fontSize: 12),
                   ),
                 ),

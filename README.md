@@ -1,16 +1,32 @@
-# quron_nuri
+# Qur'on Nuri
 
-A new Flutter project.
+Qur'on oyatlarini har kuni oz-ozdan, audio va transliteratsiya yordamida
+yodlash uchun Android ilovasi (Flutter).
 
-## Getting Started
+Loyiha rejasi: [PLAN.md](PLAN.md)
 
-This project is a starting point for a Flutter application.
+## Ishga tushirish
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tekshirish
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter analyze
+flutter test
+```
+
+## Tuzilishi
+
+| Papka | Mazmuni |
+|---|---|
+| `lib/models` | `Surah`, `Ayah` |
+| `lib/database`, `lib/repository` | Matn bazasi |
+| `lib/logic` | Kunlik me'yor, sura qidiruvi |
+| `lib/screens` | Ekranlar |
+| `assets/database` | Sura va oyatlar bazasi |
+
+`assets/database/db.sqlite3` o'zgarsa, `DatabaseHelper.contentVersion` ni oshiring.
