@@ -20,7 +20,7 @@ jobs:
         with:
           channel: stable
           # Loyihadagi Gradle 8.14 bilan mos versiya.
-          flutter-version: '3.38.4'
+          flutter-version: '3.38.7'
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
