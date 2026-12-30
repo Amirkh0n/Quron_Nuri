@@ -8,6 +8,7 @@ import '../learn/learn_widgets.dart';
 import '../learn/memorize_screen.dart';
 import '../learn/review_screen.dart';
 import 'progress_map_screen.dart';
+import '../games/games_screen.dart';
 
 /// "Bugun" ekrani: takrorlash va yangi dars.
 class HomeScreen extends StatefulWidget {
@@ -98,6 +99,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text('Ilovada yodlangan: ${controller.learnedCount} ta oyat',
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white70)),
+                TextButton.icon(
+                  onPressed: () => _open(GamesScreen(controller: controller)),
+                  icon: const Icon(Icons.extension_outlined),
+                  label: const Text("O'yinlar"),
+                ),
                 TextButton.icon(
                   onPressed: () =>
                       _open(ProgressMapScreen(controller: controller)),

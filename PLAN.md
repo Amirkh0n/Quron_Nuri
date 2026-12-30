@@ -96,7 +96,7 @@ Tarjimadagi qavs ichidagi uzun izohlar yodlash ekranida yopiq turadi va bosilgan
 
 ### 3-bosqich: keyinroq
 - [ ] 2-pora va undan keyingilari
-- [ ] O'yinlar: oyatlarni tartiblash, tushib qolgan so'zni topish
+- [x] O'yinlar: oyatlarni tartiblash, tushib qolgan so'zni topish
 - [ ] Ovozni tekshirish
 - [ ] Akkaunt va natijalarni saqlab qo'yish
 
