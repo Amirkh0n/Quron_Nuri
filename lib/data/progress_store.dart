@@ -14,12 +14,22 @@ class ProgressData {
   final Map<int, Schedule> knownSurahs;
   final bool onboarded;
 
+  /// Vazifasi to'liq bajarilgan kunlar.
+  final Set<int> days;
+
+  /// Sozlamalar va kunlik hisoblagichlar.
+  final Map<String, int> prefs;
+
   ProgressData({
     Map<int, AyahProgress>? ayahs,
     Map<int, Schedule>? knownSurahs,
     this.onboarded = false,
+    Set<int>? days,
+    Map<String, int>? prefs,
   })  : ayahs = ayahs ?? {},
-        knownSurahs = knownSurahs ?? {};
+        knownSurahs = knownSurahs ?? {},
+        days = days ?? {},
+        prefs = prefs ?? {};
 }
 
 /// Foydalanuvchi natijalari. Matn bazasidan alohida: yangilanishda o'chmaydi.
@@ -29,6 +39,9 @@ abstract class ProgressStore {
 
   /// Biladigan suralar ro'yxatini to'liq almashtiradi va tanishuvni yopadi.
   Future<void> saveKnownSurahs(Map<int, Schedule> surahs);
+
+  Future<void> saveDay(int day);
+  Future<void> savePref(String key, int value);
 }
 
 class SqfliteProgressStore implements ProgressStore {
@@ -36,7 +49,8 @@ class SqfliteProgressStore implements ProgressStore {
 
   Future<Database> get _db async => _database ??= await openDatabase(
         join(await getDatabasesPath(), 'progress.db'),
-        version: 1,
+        version: 2,
+        onUpgrade: (db, _, __) => _createVersion2(db),
         onCreate: (db, _) async {
           await db.execute('CREATE TABLE ayahs (id INTEGER PRIMARY KEY, '
               'stage INTEGER NOT NULL, due INTEGER NOT NULL, '
@@ -44,8 +58,25 @@ class SqfliteProgressStore implements ProgressStore {
           await db.execute('CREATE TABLE known_surahs (id INTEGER PRIMARY KEY, '
               'stage INTEGER NOT NULL, due INTEGER NOT NULL)');
           await db.execute('CREATE TABLE settings (key TEXT PRIMARY KEY)');
+          await _createVersion2(db);
         },
       );
+
+  static Future<void> _createVersion2(Database db) async {
+    await db.execute('CREATE TABLE days (day INTEGER PRIMARY KEY)');
+    await db.execute(
+        'CREATE TABLE prefs (key TEXT PRIMARY KEY, value INTEGER NOT NULL)');
+  }
+
+  @override
+  Future<void> saveDay(int day) async => (await _db).insert(
+      'days', {'day': day},
+      conflictAlgorithm: ConflictAlgorithm.ignore);
+
+  @override
+  Future<void> savePref(String key, int value) async => (await _db).insert(
+      'prefs', {'key': key, 'value': value},
+      conflictAlgorithm: ConflictAlgorithm.replace);
 
   @override
   Future<ProgressData> load() async {
@@ -63,6 +94,11 @@ class SqfliteProgressStore implements ProgressStore {
       },
       onboarded: (await db.query('settings', where: "key = 'onboarded'"))
           .isNotEmpty,
+      days: {for (final r in await db.query('days')) r['day'] as int},
+      prefs: {
+        for (final r in await db.query('prefs'))
+          r['key'] as String: r['value'] as int,
+      },
     );
   }
 

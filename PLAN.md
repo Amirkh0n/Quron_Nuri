@@ -78,18 +78,18 @@ Tarjimadagi qavs ichidagi uzun izohlar yodlash ekranida yopiq turadi va bosilgan
 - [x] Kunlik me'yor qoidasi (testlar bilan)
 - [x] `progress` bazasi va holat boshqaruvi (`ChangeNotifier`)
 - [x] Biladigan suralarni belgilash
-- [ ] 1-pora transliteratsiyasi
+- [ ] 1-pora transliteratsiyasi (eng oxirida qilinadi)
 - [x] Kunlik reja va takrorlash hisobi
 - [x] Yodlash va takrorlash ekranlari
 
 **Tayyor mezoni:** bir kishi 7 kun ketma-ket yordamisiz yodlay oladi.
 
 ### 2-bosqich: odat va nashr
-- [ ] Eslatma
-- [ ] Ketma-ket kunlar, statistika, xarita
-- [ ] Keyingi kunlar audiosini oldindan yuklash
+- [x] Eslatma
+- [x] Ketma-ket kunlar, statistika, xarita
+- [x] Keyingi kunlar audiosini oldindan yuklash
 - [ ] Ilova ID'sini tanlash va release kaliti
-- [ ] Maxfiylik siyosati va manbalar sahifasi
+- [ ] Maxfiylik siyosati va manbalar sahifasi (tarjima manbasi qoldi)
 - [ ] Yopiq test va Play Market
 
 **Play Market sharti:** shaxsiy dasturchi akkaunti 2023-yil 13-noyabrdan keyin ochilgan bo'lsa, [kamida 12 sinovchi 14 kun uzluksiz](https://support.google.com/googleplay/android-developer/answer/14151465) yopiq testda qatnashishi kerak.

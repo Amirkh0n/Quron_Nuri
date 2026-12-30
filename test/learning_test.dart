@@ -3,6 +3,7 @@ import 'package:quron_nuri/data/progress_store.dart';
 import 'package:quron_nuri/logic/hide_words.dart';
 import 'package:quron_nuri/logic/learning_controller.dart';
 import 'package:quron_nuri/logic/review_schedule.dart';
+import 'package:quron_nuri/logic/streak.dart';
 import 'package:quron_nuri/models/ayah.dart';
 import 'package:quron_nuri/models/surah.dart';
 
@@ -14,7 +15,15 @@ class MemoryStore implements ProgressStore {
         ayahs: {...data.ayahs},
         knownSurahs: {...data.knownSurahs},
         onboarded: data.onboarded,
+        days: {...data.days},
+        prefs: {...data.prefs},
       );
+
+  @override
+  Future<void> saveDay(int day) async => data.days.add(day);
+
+  @override
+  Future<void> savePref(String key, int value) async => data.prefs[key] = value;
 
   @override
   Future<void> saveAyahs(Map<int, AyahProgress> ayahs) async =>
@@ -63,6 +72,14 @@ void main() {
     expect(hideWords('bir ikki', HideLevel.all), '••• •••');
   });
 
+  test('ketma-ket kunlar: oyiga 2 ta dam olish', () {
+    final today = epochDay(DateTime(2027, 3, 20));
+    expect(streak({}, today), 0);
+    expect(streak({today - 1, today - 2}, today), 2);
+    expect(streak({today, today - 3}, today), 2);
+    expect(streak({today, today - 4}, today), 1);
+  });
+
   test('dars, takrorlash va biladigan sura', () async {
     var date = DateTime(2027, 1, 1, 23);
     final controller = LearningController(
@@ -83,6 +100,8 @@ void main() {
     await controller.finishLesson(controller.newPortion);
     expect(controller.newPortion, isEmpty);
     expect(controller.reviews, isEmpty);
+    expect(controller.doneToday, isTrue);
+    expect(controller.streakDays, 1);
 
     date = DateTime(2027, 1, 2, 1);
     expect(controller.reviews, hasLength(5));

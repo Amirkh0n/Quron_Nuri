@@ -5,6 +5,7 @@ import '../../widgets/gold_divider.dart';
 import '../../painters/parchment_texture_painter.dart';
 import '../../repository/quran_repository.dart';
 import '../../models/ayah.dart';
+import '../../audio/audio_cache.dart';
 import 'package:just_audio/just_audio.dart';
 
 class SurahReaderScreen extends StatefulWidget {
@@ -60,7 +61,14 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       await player.stop();
       if (stopOnly || !mounted || _playingId != ayah.id) return;
 
-      await player.setUrl(ayah.audioUrl);
+      final file = await AudioCache.instance.cached(ayah.audioUrl);
+      if (!mounted || _playingId != ayah.id) return;
+      if (file != null) {
+        await player.setFilePath(file.path);
+      } else {
+        await player.setUrl(ayah.audioUrl);
+        AudioCache.instance.download(ayah.audioUrl).ignore();
+      }
       // Yuklanguncha boshqa oyat bosilgan yoki ekran yopilgan bo'lishi mumkin.
       if (!mounted || _playingId != ayah.id) return;
       await player.play();

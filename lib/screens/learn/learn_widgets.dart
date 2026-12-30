@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../audio/ayah_player.dart';
 import '../../logic/hide_words.dart';
+import '../../logic/learning_controller.dart';
 import '../../models/ayah.dart';
 import '../../widgets/islamic_background.dart';
 
@@ -54,11 +55,18 @@ class LearnScaffold extends StatelessWidget {
 class AyahTextCard extends StatelessWidget {
   final Ayah ayah;
   final HideLevel level;
+  final LearningController controller;
 
-  const AyahTextCard({super.key, required this.ayah, this.level = HideLevel.none});
+  const AyahTextCard({
+    super.key,
+    required this.ayah,
+    required this.controller,
+    this.level = HideLevel.none,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final scale = controller.fontPercent / 100;
     return Card(
       color: const Color(0xFFF5F0E8),
       margin: const EdgeInsets.only(bottom: 12),
@@ -66,21 +74,25 @@ class AyahTextCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(
+            if (controller.showArabic) Text(
               hideWords(ayah.arabic, level),
               textDirection: TextDirection.rtl,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontSize: 28, height: 2, color: Color(0xFF1A3B2E)),
+              style: TextStyle(
+                  fontSize: 28 * scale,
+                  height: 2,
+                  color: const Color(0xFF1A3B2E)),
             ),
             const SizedBox(height: 8),
             Text(
               hideWords(ayah.translit, level),
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontSize: 17, height: 1.5, color: Color(0xFF2D6B52)),
+              style: TextStyle(
+                  fontSize: 17 * scale,
+                  height: 1.5,
+                  color: const Color(0xFF2D6B52)),
             ),
-            ExpansionTile(
+            if (controller.showTranslation) ExpansionTile(
               shape: const Border(),
               iconColor: const Color(0xFF1A3B2E),
               collapsedIconColor: const Color(0xFF1A3B2E),

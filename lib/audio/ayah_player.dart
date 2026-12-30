@@ -1,5 +1,7 @@
 import 'package:just_audio/just_audio.dart';
 
+import 'audio_cache.dart';
+
 /// Oyat audiosini ketma-ket bir necha marta chaladi.
 class AyahPlayer {
   final AudioPlayer _player = AudioPlayer();
@@ -12,7 +14,14 @@ class AyahPlayer {
     for (final url in urls) {
       if (request != _request) return;
       try {
-        await _player.setUrl(url);
+        final file = await AudioCache.instance.cached(url);
+        if (request != _request) return;
+        if (file != null) {
+          await _player.setFilePath(file.path);
+        } else {
+          await _player.setUrl(url);
+          AudioCache.instance.download(url).ignore();
+        }
         for (var i = 0; i < times; i++) {
           if (request != _request) return;
           await _player.seek(Duration.zero);

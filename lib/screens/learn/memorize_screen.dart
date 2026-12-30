@@ -6,8 +6,6 @@ import '../../logic/learning_controller.dart';
 import '../../models/ayah.dart';
 import 'learn_widgets.dart';
 
-const _listenTimes = 3;
-
 enum _Step {
   listen("Tinglang", HideLevel.none),
   repeat("Audio ortidan takrorlang", HideLevel.none),
@@ -44,7 +42,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _listen(_listenTimes));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _listen(widget.controller.repeatCount));
   }
 
   @override
@@ -64,7 +62,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
       _step = step;
       _revealed = false;
     });
-    if (step == _Step.listen) _listen(_listenTimes);
+    if (step == _Step.listen) _listen(widget.controller.repeatCount);
   }
 
   void _nextAyah() {
@@ -126,6 +124,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
         AyahTextCard(
           key: ValueKey(_ayah.id),
           ayah: _ayah,
+          controller: widget.controller,
           level: _revealed ? HideLevel.none : _step.level,
         ),
       ],
@@ -158,7 +157,9 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
         const SizedBox(height: 12),
         for (final a in widget.lesson)
           AyahTextCard(
-              ayah: a, level: _revealed ? HideLevel.none : HideLevel.all),
+              ayah: a,
+              controller: widget.controller,
+              level: _revealed ? HideLevel.none : HideLevel.all),
       ],
     );
   }

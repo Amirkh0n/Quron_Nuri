@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../audio/audio_cache.dart';
 import '../../logic/learning_controller.dart';
 import '../../widgets/gold_divider.dart';
 import '../../widgets/islamic_background.dart';
 import '../learn/learn_widgets.dart';
 import '../learn/memorize_screen.dart';
 import '../learn/review_screen.dart';
+import 'progress_map_screen.dart';
 
 /// "Bugun" ekrani: takrorlash va yangi dars.
 class HomeScreen extends StatefulWidget {
@@ -25,10 +27,17 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // Ilovaga ertasi kuni qaytilganda reja yangilanadi.
     _lifecycle = AppLifecycleListener(onResume: () => setState(() {}));
+    widget.controller.addListener(_prefetch);
+    _prefetch();
   }
+
+  /// Yaqin kunlar audiosi internetsiz ham ishlashi uchun.
+  void _prefetch() => AudioCache.instance.prefetch(
+      [for (final a in widget.controller.upcoming()) a.audioUrl]);
 
   @override
   void dispose() {
+    widget.controller.removeListener(_prefetch);
     _lifecycle.dispose();
     super.dispose();
   }
@@ -58,6 +67,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 const GoldDivider(),
                 const SizedBox(height: 20),
                 _card(
+                  title: 'Ketma-ket kunlar',
+                  text: '${controller.streakDays} kun'
+                      '${controller.doneToday ? ' · bugun bajarildi' : ''}',
+                ),
+                _card(
                   title: '1. Takrorlash',
                   text: reviews.isEmpty
                       ? "Bugun takrorlanadigan narsa yo'q"
@@ -84,6 +98,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text('Ilovada yodlangan: ${controller.learnedCount} ta oyat',
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white70)),
+                TextButton.icon(
+                  onPressed: () =>
+                      _open(ProgressMapScreen(controller: controller)),
+                  icon: const Icon(Icons.map_outlined),
+                  label: const Text('Yodlash xaritasi'),
+                ),
               ],
             );
           },

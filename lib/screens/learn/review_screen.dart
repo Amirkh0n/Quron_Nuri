@@ -85,7 +85,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ),
         const SizedBox(height: 12),
         if (_revealed)
-          for (final a in item.ayahs) AyahTextCard(key: ValueKey(a.id), ayah: a),
+          for (final a in item.ayahs) AyahTextCard(
+                key: ValueKey(a.id), ayah: a, controller: widget.controller),
       ],
     );
   }

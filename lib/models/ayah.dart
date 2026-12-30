@@ -15,6 +15,7 @@ class Ayah {
   final String translit;
   final String uzbek;
   final String audioUrl;
+  final int juz;
 
   const Ayah({
     required this.id,
@@ -24,6 +25,7 @@ class Ayah {
     required this.translit,
     required this.uzbek,
     required this.audioUrl,
+    this.juz = 1,
   });
 
   factory Ayah.fromMap(Map<String, Object?> map) => Ayah(
@@ -34,6 +36,7 @@ class Ayah {
         translit: map['translit'] as String,
         uzbek: map['uzbek'] as String,
         audioUrl: map['audio'] as String,
+        juz: map['juz'] as int? ?? 1,
       );
 
   bool get _startsWithBismillahHeader =>
