@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'navigation/main_navigation.dart';
+import 'app_root.dart';
 
 void main() {
   runApp(const QuranNuriApp());
@@ -22,7 +22,7 @@ class QuranNuriApp extends StatelessWidget {
         ),
         fontFamily: 'serif',
       ),
-      home: const MainNavigation(),
+      home: const AppRoot(),
     );
   }
 }

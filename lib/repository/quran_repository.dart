@@ -19,4 +19,10 @@ class QuranRepository {
     );
     return rows.map(Ayah.fromMap).toList();
   }
+
+  Future<List<Ayah>> getAllAyahs() async {
+    final db = await DatabaseHelper.database;
+    final rows = await db.query('ayahs', orderBy: 'surah_id, number_in_surah');
+    return rows.map(Ayah.fromMap).toList();
+  }
 }

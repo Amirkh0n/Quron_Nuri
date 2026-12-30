@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import '../logic/learning_controller.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/surah/surah_list_screen.dart';
 import '../screens/settings/settings_screen.dart';
 
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+  final LearningController controller;
+
+  const MainNavigation({super.key, required this.controller});
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -13,10 +16,10 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = [
-    const HomeScreen(),
+  late final List<Widget> _screens = [
+    HomeScreen(controller: widget.controller),
     const SurahListScreen(),
-    const SettingsScreen(),
+    SettingsScreen(controller: widget.controller),
   ];
 
   @override
@@ -40,7 +43,7 @@ class _MainNavigationState extends State<MainNavigation> {
           selectedIndex: _currentIndex,
           onDestinationSelected: (i) => setState(() => _currentIndex = i),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.home, color: Color(0xFFD4AF37)), label: 'Bosh'),
+            NavigationDestination(icon: Icon(Icons.home_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.home, color: Color(0xFFD4AF37)), label: 'Bugun'),
             NavigationDestination(icon: Icon(Icons.menu_book_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.menu_book, color: Color(0xFFD4AF37)), label: 'Suralar'),
             NavigationDestination(icon: Icon(Icons.settings_outlined, color: Color(0xFF8BB8AF)), selectedIcon: Icon(Icons.settings, color: Color(0xFFD4AF37)), label: 'Sozlamalar'),
           ],

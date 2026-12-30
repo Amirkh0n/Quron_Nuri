@@ -76,11 +76,11 @@ Tarjimadagi qavs ichidagi uzun izohlar yodlash ekranida yopiq turadi va bosilgan
 
 ### 1-bosqich: yodlashning asosiy ko'rinishi
 - [x] Kunlik me'yor qoidasi (testlar bilan)
-- [ ] `progress` bazasi va holat boshqaruvi (`provider`)
-- [ ] Biladigan suralarni belgilash
+- [x] `progress` bazasi va holat boshqaruvi (`ChangeNotifier`)
+- [x] Biladigan suralarni belgilash
 - [ ] 1-pora transliteratsiyasi
-- [ ] Kunlik reja va takrorlash hisobi
-- [ ] Yodlash va takrorlash ekranlari
+- [x] Kunlik reja va takrorlash hisobi
+- [x] Yodlash va takrorlash ekranlari
 
 **Tayyor mezoni:** bir kishi 7 kun ketma-ket yordamisiz yodlay oladi.
 

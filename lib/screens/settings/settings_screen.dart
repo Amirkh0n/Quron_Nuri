@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import '../../widgets/islamic_background.dart';
 import '../../widgets/gold_divider.dart';
+import '../../logic/learning_controller.dart';
+import '../learn/known_surahs_screen.dart';
 
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  final LearningController controller;
+
+  const SettingsScreen({super.key, required this.controller});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -27,6 +31,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 80),
               children: [
+                _buildSectionTitle('Yodlash'),
+                GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (routeContext) => KnownSurahsScreen(
+                        controller: widget.controller,
+                        onSaved: () => Navigator.pop(routeContext),
+                      ),
+                    ),
+                  ),
+                  child: _buildNavTile('Biladigan suralarim', Icons.checklist),
+                ),
+                const SizedBox(height: 16),
                 _buildSectionTitle('Ko\'rinish'),
                 _buildToggleTile('Mavzu', 'Yorug\' / To\'q', Icons.brightness_6_outlined, _darkTheme, (v) => setState(() => _darkTheme = v)),
                 const SizedBox(height: 8),
