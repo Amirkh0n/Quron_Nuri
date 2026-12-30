@@ -1,0 +1,41 @@
+name: Test release
+
+# Qo'lda ishga tushiriladi yoki shu fayl o'zgarganda.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.38.7'
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build apk --release --target-platform android-arm64
+      - run: |
+          cp build/app/outputs/flutter-apk/app-release.apk quron-nuri-test-$GITHUB_RUN_NUMBER.apk
+          gh release create test-$GITHUB_RUN_NUMBER quron-nuri-test-$GITHUB_RUN_NUMBER.apk \
+            --prerelease --target $GITHUB_SHA \
+            --title "Test versiya $GITHUB_RUN_NUMBER" \
+            --notes "Sinov uchun APK (arm64). Debug kaliti bilan imzolangan, Play Market uchun emas."
+        env:
+          GH_TOKEN: ${{ github.token }}
