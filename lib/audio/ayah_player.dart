@@ -20,7 +20,7 @@ class AyahPlayer {
           await _player.setFilePath(file.path);
         } else {
           await _player.setUrl(url);
-          AudioCache.instance.download(url).ignore();
+          AudioCache.instance.autoDownload(url).ignore();
         }
         for (var i = 0; i < times; i++) {
           if (request != _request) return;

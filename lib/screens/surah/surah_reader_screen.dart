@@ -67,7 +67,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         await player.setFilePath(file.path);
       } else {
         await player.setUrl(ayah.audioUrl);
-        AudioCache.instance.download(ayah.audioUrl).ignore();
+        AudioCache.instance.autoDownload(ayah.audioUrl).ignore();
       }
       // Yuklanguncha boshqa oyat bosilgan yoki ekran yopilgan bo'lishi mumkin.
       if (!mounted || _playingId != ayah.id) return;

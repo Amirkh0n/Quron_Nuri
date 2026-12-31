@@ -67,6 +67,9 @@ class LearningController extends ChangeNotifier {
   /// Eslatma vaqti (yarim tundan beri daqiqa), o'chiq bo'lsa -1.
   int get reminderMinutes => _data.prefs['reminder'] ?? -1;
 
+  bool get onlineOnly => _data.prefs['online_only'] == 1;
+  bool get wifiOnly => _data.prefs['wifi_only'] == 1;
+
   Future<void> setPref(String key, int value) async {
     _data.prefs[key] = value;
     notifyListeners();

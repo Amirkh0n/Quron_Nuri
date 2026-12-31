@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'audio/audio_cache.dart';
 import 'data/progress_store.dart';
 import 'logic/learning_controller.dart';
 import 'navigation/main_navigation.dart';
@@ -22,6 +23,17 @@ class _AppRootState extends State<AppRoot> {
     loadAyahs: _repository.getAllAyahs,
   );
   late Future<void> _loading = _controller.load();
+
+  @override
+  void initState() {
+    super.initState();
+    // Bosh ekran audio yuklashni boshlashidan oldin sozlama qo'llanadi.
+    _controller.addListener(() {
+      AudioCache.instance
+        ..autoSave = !_controller.onlineOnly
+        ..wifiOnly = _controller.wifiOnly;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

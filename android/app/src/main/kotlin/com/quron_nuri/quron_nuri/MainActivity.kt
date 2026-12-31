@@ -2,6 +2,7 @@ package com.quron_nuri.quron_nuri
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -12,6 +13,14 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "quron_nuri/network")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "isMetered") {
+                    result.success(getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered)
+                } else {
+                    result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "quron_nuri/reminder")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

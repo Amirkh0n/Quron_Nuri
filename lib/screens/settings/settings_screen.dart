@@ -5,6 +5,7 @@ import '../../reminder.dart';
 import '../../widgets/islamic_background.dart';
 import '../learn/known_surahs_screen.dart';
 import 'about_screen.dart';
+import 'audio_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   final LearningController controller;
@@ -123,6 +124,12 @@ class SettingsScreen extends StatelessWidget {
                       title: const Text("Eslatma vaqtini o'zgartirish"),
                       onTap: () => _pickReminder(context),
                     ),
+                  ListTile(
+                    leading: const Icon(Icons.download_for_offline_outlined),
+                    title: const Text('Audio va xotira'),
+                    onTap: () => _open(
+                        context, (_) => AudioScreen(controller: controller)),
+                  ),
                   ListTile(
                     leading: const Icon(Icons.info_outline),
                     title: const Text('Ilova haqida va maxfiylik'),
